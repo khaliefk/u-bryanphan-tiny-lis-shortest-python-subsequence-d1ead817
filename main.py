@@ -1,6 +1,7 @@
-import os,glob,bisect
-f,=glob.glob('/input/*');a=map(int,open(f).read().split());os.system('mkdir /output');w=open('/output/'+f[7:-2]+'out','w')
-for _ in' '*next(a):
- n=[]
- for _ in' '*next(a):v=next(a);i=bisect.bisect(n,v-1);n[i:i+1]=v,
- print(len(n),file=w)
+import os, bisect;
+file, = os.listdir('/input');
+for line in list(open('/input/' + file)) [2::2]:
+    n = []
+    for value in map(int, line.split()):
+        n [(i:= bisect.bisect(n, value)): i + 1] = value + 1,
+    print(len(n), file = open('/output/' + file[:-2] + 'out', 'a'))
